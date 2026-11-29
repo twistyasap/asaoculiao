@@ -38,17 +38,6 @@
     { text: "Bloqueador (el sol del campo pega)", qty: "1" }
   ];
 
-  const COSTS = [
-    { key: "carne", label: "🥩 Carne", value: 60000 },
-    { key: "choris", label: "🌭 Choris + pan", value: 25000 },
-    { key: "carbon", label: "⚫ Carbón", value: 12000 },
-    { key: "bebida", label: "🍺 Bebestibles", value: 45000 },
-    { key: "verdura", label: "🥗 Pebre + choclos", value: 10000 },
-    { key: "bencina", label: "⛽ Bencina (2 autos)", value: 30000 },
-    { key: "peaje", label: "🛣️ Peajes (camino viejo)", value: 0 },
-    { key: "hielo", label: "🧊 Hielo + varios", value: 8000 }
-  ];
-
   const TIMELINE = [
     { time: "09:30", icon: "📍", title: "Juntada en Duoc UC Antonio Varas 666", desc: "El que llega tarde paga el hielo." },
     { time: "10:00", icon: "🚗", title: "Salida por el Camino Viejo a Melipilla", desc: "Sin autopista ni peaje. La Nave de Gabo adelante, El Incógnito atrás (si aparece)." },
@@ -65,7 +54,6 @@
   /* ---------- UTILIDADES ---------- */
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
-  const clp = n => "$" + Math.round(n).toLocaleString("es-CL");
 
   const { store, toast, initEmbers, confetti } = window.FX;
 
@@ -363,64 +351,9 @@
     update();
   }
 
-  /* ---------- LUCAS ---------- */
-  let people = 8;
-  let recalc = () => {};
-  function setPeople(n, notify = true) {
-    people = Math.max(1, Math.min(20, n));
-    $("#ppl-count").textContent = people;
-    recalc(notify);
-  }
-
-  function initMoney() {
-    const saved = store.get("costs", {});
-    const rows = $("#money-rows");
-    rows.innerHTML = COSTS.map(c => `
-      <label class="money__row">
-        <span>${c.label}</span>
-        <input type="number" min="0" step="1000" data-key="${c.key}" value="${saved[c.key] ?? c.value}">
-      </label>`).join("");
-
-    const inputs = $$("input", rows);
-    let lastEach = 0;
-
-    recalc = (rain = true) => {
-      const values = {};
-      const total = inputs.reduce((acc, inp) => {
-        const v = Math.max(0, +inp.value || 0);
-        values[inp.dataset.key] = v;
-        return acc + v;
-      }, 0);
-      store.set("costs", values);
-      const each = total / people;
-      $("#money-total").textContent = clp(total);
-      const eachEl = $("#money-each");
-      eachEl.textContent = clp(each);
-      if (each !== lastEach) {
-        eachEl.classList.remove("bump"); void eachEl.offsetWidth; eachEl.classList.add("bump");
-        if (rain) coinRain();
-      }
-      lastEach = each;
-    };
-
-    inputs.forEach(inp => inp.addEventListener("input", () => recalc(false)));
-    $("#ppl-minus").addEventListener("click", () => setPeople(people - 1));
-    $("#ppl-plus").addEventListener("click", () => setPeople(people + 1));
-    recalc(false);
-  }
-
-  function coinRain() {
-    const box = $("#coins");
-    for (let i = 0; i < 12; i++) {
-      const c = document.createElement("span");
-      c.className = "coin";
-      c.textContent = Math.random() > .5 ? "💰" : "🪙";
-      c.style.left = Math.random() * 100 + "%";
-      c.style.animationDelay = Math.random() * .4 + "s";
-      box.appendChild(c);
-      setTimeout(() => c.remove(), 2000);
-    }
-  }
+  /* ---------- PRESUPUESTO ----------
+     Ahora vive en js/extras.js y se divide entre los confirmados. */
+  function setPeople() {}
 
   /* ---------- ITINERARIO ---------- */
   function initTimeline() {
@@ -566,7 +499,6 @@
     initMysteryCar();
     initShopping();
     initGrill();
-    initMoney();
     initTimeline();
     initRoulette();
     initQR();

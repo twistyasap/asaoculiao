@@ -23,13 +23,17 @@
     <a href="#top" class="nav__logo">🔥 ASADO <s>RAPEL</s><span>CAMPITO</span></a>
     <ul class="nav__links">
       <li><a href="#dash">Dashboard</a></li>
+      <li><a href="#confirmados">¿Quién va?</a></li>
       <li><a href="#ruta">El pique</a></li>
+      <li><a href="#salida">Salida/vuelta</a></li>
       <li><a href="#autos">Autos</a></li>
       <li><a href="#crew">La crew</a></li>
       <li><a href="#parrilla">Parrilla</a></li>
-      <li><a href="#lucas">Lucas</a></li>
+      <li><a href="#lucas">Presupuesto</a></li>
       <li><a href="#plan">Itinerario</a></li>
-      <li><a href="confirmar.html" class="nav__cta">Confirmar ✅</a></li>
+      <li><a href="#mapa">Mapa</a></li>
+      <li><a href="#aclaraciones">Aclaraciones</a></li>
+      <li><a href="#confirmados" class="nav__cta">Confirmar ✅</a></li>
     </ul>
   </nav>
 
@@ -131,9 +135,27 @@
       </div>
     </section>
 
+    <!-- CONFIRMADOS -->
+    <section class="section" id="confirmados">
+      <h2 class="section__title"><span>02</span> ¿Quién va?</h2>
+      <p class="section__hint">Toca un cuadro vacío, escribe tu nombre y confirma. Así sabemos cuántos somos 🙋</p>
+      <div class="rsvp reveal">
+        <div class="rsvp__head">
+          <div>
+            <small>Confirmados</small>
+            <strong id="rsvp-count">0/12</strong>
+          </div>
+          <button class="btn btn--whatsapp" id="rsvp-wsp" type="button">📲 Mandar lista al grupo</button>
+        </div>
+        <div class="progress"><i id="rsvp-bar"></i></div>
+        <div class="rsvp__grid" id="rsvp-grid"></div>
+        <p class="rsvp__mode" id="rsvp-mode"></p>
+      </div>
+    </section>
+
     <!-- RUTA -->
     <section class="section" id="ruta">
-      <h2 class="section__title"><span>02</span> El Pique</h2>
+      <h2 class="section__title"><span>03</span> El Pique</h2>
 
       <div class="route reveal">
         <svg class="route__map" viewBox="0 0 1000 260" aria-label="Ruta Duoc UC a Campito Querido por Camino Viejo a Melipilla">
@@ -160,9 +182,15 @@
       </div>
     </section>
 
+    <!-- SALIDA Y VUELTA -->
+    <section class="section" id="salida">
+      <h2 class="section__title"><span>04</span> Salida y vuelta</h2>
+      <div class="logi" id="logi"></div>
+    </section>
+
     <!-- AUTOS -->
     <section class="section" id="autos">
-      <h2 class="section__title"><span>03</span> Los Autos</h2>
+      <h2 class="section__title"><span>05</span> Los Autos</h2>
       <div class="cars">
 
         <!-- Auto 1 -->
@@ -219,7 +247,7 @@
 
     <!-- CREW -->
     <section class="section" id="crew">
-      <h2 class="section__title"><span>04</span> La Crew</h2>
+      <h2 class="section__title"><span>06</span> La Crew</h2>
       <p class="section__hint">Pasa el mouse (o toca) para ver la ficha 👀</p>
       <div class="crew" id="crew-grid"></div>
 
@@ -229,7 +257,7 @@
 
     <!-- PARRILLA -->
     <section class="section" id="parrilla">
-      <h2 class="section__title"><span>05</span> La Parrilla</h2>
+      <h2 class="section__title"><span>07</span> La Parrilla</h2>
       <div class="grill-zone">
         <div class="bbq reveal" id="bbq" title="Toca la carne">
           <div class="bbq__smoke"><span></span><span></span><span></span><span></span></div>
@@ -259,36 +287,56 @@
       </div>
     </section>
 
-    <!-- LUCAS -->
+    <!-- PRESUPUESTO -->
     <section class="section" id="lucas">
-      <h2 class="section__title"><span>06</span> Las Lucas</h2>
-      <div class="money reveal">
-        <div class="money__rows" id="money-rows"></div>
-        <div class="money__total">
-          <div>
-            <small>Total</small>
-            <strong id="money-total">$0</strong>
-          </div>
-          <div class="money__people">
-            <small>Personas</small>
-            <div class="stepper">
-              <button id="ppl-minus" aria-label="Menos">−</button>
-              <span id="ppl-count">8</span>
-              <button id="ppl-plus" aria-label="Más">+</button>
+      <h2 class="section__title"><span>08</span> El Presupuesto</h2>
+      <p class="section__hint">Cambia cantidades y precios: todo se recalcula solo 💸</p>
+      <div class="budget">
+        <article class="budget__card reveal">
+          <header class="budget__head"><h3>⛽ Bencina</h3></header>
+          <div class="budget__fuel" id="fuel"></div>
+          <div class="budget__fuel-result" id="fuel-result"></div>
+        </article>
+
+        <article class="budget__card reveal">
+          <header class="budget__head"><h3>🍖 Alimentación</h3><b id="sub-comida">$0</b></header>
+          <div class="budget__cols" aria-hidden="true"><span>Ítem</span><span>Cant.</span><span></span><span>Precio c/u</span><span>Subtotal</span><span></span></div>
+          <div id="list-comida"></div>
+          <button class="btn btn--ghost budget__add" id="add-comida" type="button">+ Agregar comida</button>
+        </article>
+
+        <article class="budget__card reveal">
+          <header class="budget__head"><h3>🍺 Bebestibles</h3><b id="sub-bebestibles">$0</b></header>
+          <div class="budget__cols" aria-hidden="true"><span>Ítem</span><span>Cant.</span><span></span><span>Precio c/u</span><span>Subtotal</span><span></span></div>
+          <div id="list-bebestibles"></div>
+          <button class="btn btn--ghost budget__add" id="add-bebestibles" type="button">+ Agregar bebestible</button>
+        </article>
+
+        <article class="budget__card budget__summary reveal">
+          <div class="budget__split" id="budget-split"></div>
+          <div class="budget__legend" id="budget-legend"></div>
+          <div class="money__total">
+            <div><small>Total</small><strong id="budget-total">$0</strong></div>
+            <div class="money__people">
+              <small>Personas</small>
+              <div class="stepper">
+                <button id="budget-minus" type="button" aria-label="Menos">−</button>
+                <span id="budget-people">8</span>
+                <button id="budget-plus" type="button" aria-label="Más">+</button>
+              </div>
+              <button class="budget__link" id="budget-sync" type="button">usar confirmados</button>
             </div>
+            <div class="money__each"><small>Cada uno pone</small><strong id="budget-each">$0</strong></div>
           </div>
-          <div class="money__each">
-            <small>Cada uno pone</small>
-            <strong id="money-each">$0</strong>
-          </div>
-        </div>
-        <div class="coins" id="coins" aria-hidden="true"></div>
+          <p class="budget__driver" id="budget-driver"></p>
+          <button class="budget__link" id="budget-reset" type="button">↺ volver a valores iniciales</button>
+        </article>
       </div>
     </section>
 
     <!-- ITINERARIO + RULETA -->
     <section class="section" id="plan">
-      <h2 class="section__title"><span>07</span> El Itinerario</h2>
+      <h2 class="section__title"><span>09</span> El Itinerario</h2>
       <div class="plan-grid">
         <ol class="timeline" id="timeline"></ol>
 
@@ -312,7 +360,7 @@
 
     <!-- QR CONFIRMACIÓN -->
     <section class="section" id="qr">
-      <h2 class="section__title"><span>08</span> Confirma con QR</h2>
+      <h2 class="section__title"><span>10</span> Confirma con QR</h2>
       <div class="qr reveal">
         <div class="qr__frame">
           <div class="qr__scan" aria-hidden="true"></div>
@@ -335,6 +383,31 @@
       </div>
     </section>
 
+    <!-- MINIMAPA -->
+    <section class="section" id="mapa">
+      <h2 class="section__title"><span>11</span> El Mapa</h2>
+      <div class="minimap reveal">
+        <div class="minimap__frame">
+          <iframe id="minimap-frame" title="Mapa del Campito Querido" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <div class="minimap__info">
+          <h3>📍 <span id="minimap-name">Campito Querido</span></h3>
+          <p id="minimap-addr">Camino Viejo a Melipilla</p>
+          <div class="minimap__btns">
+            <a class="btn btn--fire" id="minimap-gmaps" target="_blank" rel="noopener">Abrir en Maps</a>
+            <a class="btn btn--ghost" id="minimap-waze" target="_blank" rel="noopener">🚙 Waze</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACLARACIONES -->
+    <section class="section" id="aclaraciones">
+      <h2 class="section__title"><span>12</span> Aclaraciones</h2>
+      <p class="section__hint">Lo que sí o sí va en la mochila 🎒 (toca para marcar)</p>
+      <div class="notes" id="notes"></div>
+    </section>
+
   </main>
 
   <footer class="footer">
@@ -347,6 +420,8 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="js/fx.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/extras.js"></script>
   <script src="js/kia.js"></script>
   <script src="js/main.js"></script>
 </body>
